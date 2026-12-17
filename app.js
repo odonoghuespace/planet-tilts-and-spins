@@ -375,12 +375,16 @@ function frame(now) {
 const SPEED_MIN = Math.log10(0.25), SPEED_MAX = Math.log10(EARTH_DAY_H * 3600);
 const speedToSlider = s => (Math.log10(s) - SPEED_MIN) / (SPEED_MAX - SPEED_MIN);
 function setSpeed(v) {
-  state.secPerDay = v >= 0.999 ? EARTH_DAY_H * 3600 : 10 ** (SPEED_MIN + v * (SPEED_MAX - SPEED_MIN));
-  const s = state.secPerDay;
-  $('speedOut').textContent = v >= 0.999 ? 'real time'
-    : s < 10 ? s.toFixed(s < 1 ? 2 : 1) + ' s'
-    : s < 120 ? Math.round(s) + ' s'
-    : s < 7200 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1) + ' h';
+  // snap the speed to what the readout shows: whole seconds from 2 s, whole minutes from 2 min, tenths of an hour from 2 h
+  let s = +(10 ** (SPEED_MIN + v * (SPEED_MAX - SPEED_MIN))).toPrecision(9), text;
+  if (v >= 0.999) { s = EARTH_DAY_H * 3600; text = 'real time'; }
+  else if (s < 1) { s = Math.round(s * 100) / 100; text = s.toFixed(2) + ' s'; }
+  else if (s < 1.95) { s = Math.round(s * 10) / 10; text = s.toFixed(1) + ' s'; }
+  else if (s < 120) { s = Math.round(s); text = s + ' s'; }
+  else if (s < 7200) { s = Math.round(s / 60) * 60; text = s / 60 + ' min'; }
+  else { s = Math.round(s / 360) * 360; text = (s / 3600).toFixed(1) + ' h'; }
+  state.secPerDay = s;
+  $('speedOut').textContent = text;
 }
 $('speed').value = speedToSlider(2);
 setSpeed(+$('speed').value);
