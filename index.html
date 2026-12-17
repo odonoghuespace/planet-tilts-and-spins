@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Planet Tilts and Spins</title>
   <meta name="description" content="The planets side by side with their true axial tilts and sidereal rotation periods, at equal size or true relative scale.">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <canvas id="stars" aria-hidden="true"></canvas>
@@ -26,18 +26,22 @@
       <input type="range" id="scale" min="0" max="1" step="0.001" value="0" aria-label="Size: equal to true relative scale">
       <span>True scale</span>
     </label>
+    <span class="sep" aria-hidden="true"></span>
     <label class="check"><input type="checkbox" id="dwarfs"> Ceres &amp; Pluto</label>
+    <span class="sep" aria-hidden="true"></span>
     <label class="speed">
       <span>1 Earth day =</span>
       <input type="range" id="speed" min="0" max="1" step="0.001" aria-label="Speed">
       <output id="speedOut">2 s</output>
     </label>
     <button type="button" id="pause" aria-label="Pause">❚❚</button>
+    <span class="sep" aria-hidden="true"></span>
     <label class="view">
       <span>View angle</span>
       <input type="range" id="elev" min="0" max="30" step="0.5" value="12" aria-label="Viewing angle above the orbital plane">
       <output id="elevOut">12°</output>
     </label>
+    <span class="sep" aria-hidden="true"></span>
     <button type="button" id="hide" title="Hide controls (H)">Hide</button>
   </div>
   <button type="button" id="show" hidden title="Show controls (H)">Controls</button>
@@ -54,14 +58,14 @@
     </ul>
     <h3>Surface maps</h3>
     <ul>
-      <li>Mercury, Venus (cloud tops), Earth, Mars, Jupiter, Saturn and rings, Uranus, Neptune: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0), based on NASA mission data.</li>
+      <li>Mercury, Venus (cloud tops), Earth and its clouds, Mars, Jupiter, Saturn and rings, Uranus, Neptune: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0), based on NASA mission data.</li>
       <li>Ceres: Dawn Framing Camera global mosaic, NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, via USGS Astrogeology.</li>
       <li>Pluto: New Horizons global colour map (PIA11707), NASA/JHUAPL/SwRI. The far south was in darkness during the 2015 flyby; it is filled with a smooth neutral tone here.</li>
     </ul>
-    <p>Rendering: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT). Venus is shown with its cloud tops turning at the solid planet's rate. Arrows point along each body's angular momentum, so every body spins anticlockwise as seen from its arrow tip.</p>
+    <p>Rendering: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT). Earth is shown with a cloud layer. Venus is shown with its cloud tops turning at the solid planet's rate. Arrows point along each body's angular momentum, so every body spins anticlockwise as seen from its arrow tip.</p>
     <form method="dialog"><button>Close</button></form>
   </dialog>
 
-  <script type="module" src="app.js?v=14"></script>
+  <script type="module" src="app.js?v=15"></script>
 </body>
 </html>

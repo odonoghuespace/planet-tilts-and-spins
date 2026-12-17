@@ -79,6 +79,14 @@ for (const b of BODIES) {
   b.mesh = new THREE.Mesh(sphereGeo, new THREE.MeshLambertMaterial({ map: texture(b.id + '.jpg') }));
   b.mesh.rotation.y = -Math.PI / 2;       // map centre (0° longitude) faces the viewer at t = 0
   b.spin.add(b.mesh);
+  if (b.id === 'earth') {                  // cloud layer, just above the surface, turning with it
+    const a = loader.load('textures/earth_clouds.jpg?v=4', () => { layoutDirty = true; });
+    a.anisotropy = Math.min(8, maxAniso);
+    b.clouds = new THREE.Mesh(sphereGeo, new THREE.MeshLambertMaterial({ color: 0xffffff, alphaMap: a, transparent: true, depthWrite: false }));
+    b.clouds.scale.setScalar(1.006);
+    b.clouds.renderOrder = 1;
+    b.mesh.add(b.clouds);
+  }
   b.frame.add(b.spin);
   b.arrow = new THREE.Group();
   for (const g of arrowGeo) b.arrow.add(new THREE.Mesh(g, arrowMat));

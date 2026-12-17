@@ -16,6 +16,9 @@ for planet, f in [("mercury", "sss_2k_mercury.jpg"), ("venus", "sss_2k_venus_atm
                   ("uranus", "sss_2k_uranus.jpg"), ("neptune", "sss_2k_neptune.jpg")]:
     save(Image.open(os.path.join(SRC, f)).convert("RGB").resize((W, H), Image.LANCZOS), planet + ".jpg")
 
+# Earth cloud layer (greyscale, used as an alpha map over the day map)
+save(Image.open(os.path.join(SRC, "sss_2k_earth_clouds.jpg")).convert("L").resize((W, H), Image.LANCZOS), "earth_clouds.jpg")
+
 ring = Image.open(os.path.join(SRC, "sss_2k_saturn_ring_alpha.png")).convert("RGBA").resize((1024, 64), Image.LANCZOS)
 ring.save(os.path.join(OUT, "saturn_ring.png"), optimize=True)
 print("saturn_ring.png", ring.size)

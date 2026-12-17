@@ -26,7 +26,7 @@ Arrows point along each body's angular momentum, so every body spins anticlockwi
 - Ceres 9.074 h: Chamberlain et al. (2007), *Icarus* 188, 451; obliquity ≈ 4°: Ermakov et al. (2017), *GRL* 44, 2652.
 
 **Surface maps**
-- Mercury, Venus (cloud tops), Earth, Mars, Jupiter, Saturn and rings, Uranus, Neptune: [Solar System Scope](https://www.solarsystemscope.com/textures/), CC BY 4.0, based on NASA mission data.
+- Mercury, Venus (cloud tops), Earth and its clouds, Mars, Jupiter, Saturn and rings, Uranus, Neptune: [Solar System Scope](https://www.solarsystemscope.com/textures/), CC BY 4.0, based on NASA mission data.
 - Ceres: Dawn Framing Camera global mosaic, NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, via USGS Astrogeology.
 - Pluto: New Horizons global colour map (PIA11707), NASA/JHUAPL/SwRI. The far south was in darkness during the 2015 flyby and is filled with a smooth neutral tone.
 
