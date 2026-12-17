@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planet Tilts and Spins</title>
+  <meta name="description" content="The planets side by side with their true axial tilts and sidereal rotation periods, at equal size or true relative scale.">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="scene" role="img" aria-label="The planets rotating with their axial tilts"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <footer class="foot">
+    <div class="credit" id="credit">
+      James O'Donoghue · <span>Imagery: NASA / JPL / JHUAPL / SwRI · maps via Solar System Scope</span>
+      <button type="button" id="sourcesBtn">Sources</button>
+    </div>
+    <div class="note" id="note">Axial tilts are “obliquity to orbit”<br>Sidereal days indicated</div>
+  </footer>
+
+  <div class="controls" id="controls">
+    <label class="size">
+      <span>Equal size</span>
+      <input type="range" id="scale" min="0" max="1" step="0.001" value="0" aria-label="Size: equal to true relative scale">
+      <span>True scale</span>
+    </label>
+    <label class="check"><input type="checkbox" id="dwarfs"> Ceres &amp; Pluto</label>
+    <label class="speed">
+      <span>1 Earth day =</span>
+      <input type="range" id="speed" min="0" max="1" step="0.001" aria-label="Speed">
+      <output id="speedOut">2 s</output>
+    </label>
+    <button type="button" id="pause" aria-label="Pause">❚❚</button>
+    <label class="view">
+      <span>View angle</span>
+      <input type="range" id="elev" min="0" max="30" step="0.5" value="12" aria-label="Viewing angle above the orbital plane">
+      <output id="elevOut">12°</output>
+    </label>
+    <button type="button" id="hide" title="Hide controls (H)">Hide</button>
+  </div>
+  <button type="button" id="show" hidden title="Show controls (H)">Controls</button>
+
+  <dialog id="sources">
+    <h2>Sources</h2>
+    <h3>Rotation periods (sidereal) and axial tilts (obliquity to orbit)</h3>
+    <ul>
+      <li>NASA Planetary Fact Sheets (D. R. Williams, NSSDCA): radii, flattening, obliquities, and the periods of Mercury, Earth, Mars, Jupiter (System III), Neptune and Pluto.</li>
+      <li>Venus: 243.0226 d, Margot et al. (2021), <i>Nature Astronomy</i> 5, 676.</li>
+      <li>Saturn: 10 h 33 m 38 s, Mankovich et al. (2019), <i>ApJ</i> 871, 1.</li>
+      <li>Uranus: 17 h 14 m 52 s, Lamy et al. (2025), <i>Nature Astronomy</i>.</li>
+      <li>Ceres: 9.074 h, Chamberlain et al. (2007), <i>Icarus</i> 188, 451; obliquity ≈ 4°, Ermakov et al. (2017), <i>GRL</i> 44, 2652.</li>
+    </ul>
+    <h3>Surface maps</h3>
+    <ul>
+      <li>Mercury, Venus (cloud tops), Earth, Mars, Jupiter, Saturn and rings, Uranus, Neptune: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0), based on NASA mission data.</li>
+      <li>Ceres: Dawn Framing Camera global mosaic, NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, via USGS Astrogeology.</li>
+      <li>Pluto: New Horizons global colour map (PIA11707), NASA/JHUAPL/SwRI. The far south was in darkness during the 2015 flyby; it is filled with a smooth neutral tone here.</li>
+    </ul>
+    <p>Rendering: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT). Venus is shown with its cloud tops turning at the solid planet's rate. Arrows point along each body's angular momentum, so every body spins anticlockwise as seen from its arrow tip.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <script type="module" src="app.js?v=13"></script>
+</body>
+</html>
