@@ -26,6 +26,14 @@ u[lo] = knots_px[0] + (r[lo] - knots_km[0]) * (knots_px[1] - knots_px[0]) / (kno
 u[hi] = knots_px[-1] + (r[hi] - knots_km[-1]) * (knots_px[-1] - knots_px[-2]) / (knots_km[-1] - knots_km[-2])
 res = np.stack([np.interp(u, np.arange(n), prof[:, k]) for k in range(4)], -1)
 res[r < 74658, 3] = 0; res[r > 136775, 3] = 0
+# the source draws the C ring and Cassini Division near-black, which reads as empty space;
+# Cassini images show them as dim translucent grey-tan, so lift them (radii unchanged)
+tan = np.array([1.0, 0.93, 0.82])
+for (r_a, r_b, gain) in [(74658, 91975, 2.3), (117507, 122340, 1.5)]:
+    m = (r >= r_a) & (r <= r_b)
+    lum = res[m, :3].mean(1, keepdims=True)
+    res[m, :3] = lum * gain * tan
+    res[m, 3] = np.maximum(res[m, 3], 70)
 img = np.repeat(res[None], 16, 0).clip(0, 255).astype(np.uint8)
 Image.fromarray(img, "RGBA").save(out, optimize=True)
 print("edges px", knots_px.astype(int).tolist(), "-> km", knots_km.astype(int).tolist(), f"texture spans {R0:.0f}-{R1:.0f} km")

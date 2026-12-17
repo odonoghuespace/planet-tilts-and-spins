@@ -36,7 +36,7 @@ scene.add(sun);
 const loader = new THREE.TextureLoader();
 const maxAniso = renderer.capabilities.getMaxAnisotropy();
 function texture(file) {
-  const t = loader.load('textures/' + file + '?v=3', () => { layoutDirty = true; });
+  const t = loader.load('textures/' + file + '?v=4', () => { layoutDirty = true; });
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = Math.min(8, maxAniso);
   return t;
