@@ -178,6 +178,9 @@ function layout() {
   const shown = BODIES.filter(b => state.dwarfs || !b.dwarf);
   const wide = W / H >= 1.05;
   const cols = wide ? shown.length / 2 : 2, rows = Math.ceil(shown.length / cols);
+  $('more').hidden = !state.controls;
+  $('controls').style.top = '';
+  if (state.controls && $('controls').getBoundingClientRect().left < $('more').getBoundingClientRect().right + 12) $('controls').style.top = ($('more').getBoundingClientRect().bottom + 6) + 'px';
   const top = state.controls ? $('controls').getBoundingClientRect().bottom + 6 : 8;
   const bottom = H - document.querySelector('.foot').getBoundingClientRect().height - 4;
   // the true-scale view may use the footer band beside the credit and the note (labels still avoid them)
